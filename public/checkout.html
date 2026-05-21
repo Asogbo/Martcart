@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | MartCart Premium</title>
+    <!-- Import Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+        rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/checkout.css">
+    <script>
+        // Check theme IMMEDIATELY to prevent white flash
+        if (localStorage.getItem('martcart-theme') === 'dark') {
+            document.documentElement.classList.add('dark-theme');
+        }
+    </script>
+
+    <!-- Firebase Compat SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-init.js"></script>
+</head>
+
+<body>
+    <!-- ================= NAVBAR (Same as Landing) ================= -->
+    <nav class="navbar">
+        <div class="nav-logo">
+            <a href="index.html">MARTCART.</a>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+        </div>
+        <div class="nav-actions">
+            <a href="cart.html" class="cart-icon">Cart (0)</a>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= CHECKOUT MAIN ================= -->
+    <main class="checkout-page">
+        <div class="checkout-container">
+
+            <!-- LEFT COLUMN: HEADER & FORM -->
+            <div class="checkout-main-content">
+                <div class="checkout-header" style="margin-bottom: 40px;">
+                    <h1 class="checkout-title" style="font-family: var(--font-serif); font-size: 3.5rem;">Checkout.</h1>
+                    <p class="checkout-subtitle" style="color: var(--text-muted);">Secure your exclusive footwear
+                        selection.</p>
+                </div>
+
+                <!-- PROGRESS STEPS (Optional from CSS) -->
+                <div class="checkout-steps">
+                    <div class="step active">
+                        <div class="step-num">1</div>
+                        <span class="step-label">Shipping</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step">
+                        <div class="step-num">2</div>
+                        <span class="step-label">Payment</span>
+                    </div>
+                </div>
+
+                <form id="shipping-form" class="checkout-form">
+                    <h3 class="step-title" style="font-size: 1.5rem; margin-bottom: 20px;">Shipping Details</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ship-firstname">First Name</label>
+                            <input type="text" id="ship-firstname" placeholder="First Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ship-lastname">Last Name</label>
+                            <input type="text" id="ship-lastname" placeholder="Last Name" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="Email Address" required>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label for="ship-address">Shipping Address</label>
+                        <input type="text" id="ship-address" placeholder="Shipping Address" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ship-city">City</label>
+                            <input type="text" id="ship-city" placeholder="City" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="zipcode">Phone Number</label>
+                            <input type="text" id="zipcode" placeholder="Phone Number" required>
+                        </div>
+                    </div>
+
+                    <h3 class="step-title" style="font-size: 1.5rem; margin-top: 40px; margin-bottom: 20px;">Payment
+                        Method</h3>
+                    <div class="payment-card-box active">
+                        <span style="font-weight: 600;">Pay with Paystack</span>
+                        <span class="card-icons" style="float: right;">💳</span>
+                    </div>
+
+                    <!-- Form Submission Button -->
+                    <button type="submit" id="place-order-btn" class="btn-primary checkout-next-btn"
+                        style="width: 100%; margin-top: 30px;">Complete Purchase</button>
+                </form>
+            </div>
+
+            <!-- RIGHT COLUMN: STICKY SUMMARY -->
+            <aside class="sticky-summary">
+                <h3 class="summary-title">Order Summary</h3>
+                <div id="checkout-items-list" class="checkout-mini-list">
+                    <!-- Loaded from js/checkout.js -->
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal-val">₦0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span id="shipping-val" style="color: var(--accent-gold); font-weight: 600;">FREE</span>
+                </div>
+                <div class="summary-row total-row">
+                    <span>Grand Total</span>
+                    <span id="total-val">₦0</span>
+                </div>
+
+                <a href="cart.html"
+                    style="display: block; text-align: center; margin-top: 30px; color: var(--text-muted); text-decoration: underline; font-size: 0.9rem;">←
+                    Back to Cart</a>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- Paystack Integration -->
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <script src="js/index.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+
+</html>

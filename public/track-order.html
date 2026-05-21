@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order | MartCart Premium</title>
+    <!-- Import Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+        rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/track.css">
+    <script>
+        // Check theme IMMEDIATELY to prevent white flash
+        if (localStorage.getItem('martcart-theme') === 'dark') {
+            document.documentElement.classList.add('dark-theme');
+        }
+    </script>
+
+    <!-- Firebase Compat SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-init.js"></script>
+</head>
+
+<body>
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+        <div class="nav-logo">
+            <a href="index.html">MARTCART.</a>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="track-order.html" class="active">Track</a>
+        </div>
+        <div class="nav-actions">
+            <a href="cart.html" class="cart-icon">Cart (0)</a>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= TRACKING MAIN ================= -->
+    <main class="track-page" style="background-color: var(--bg-main);">
+        <div class="track-container">
+            <!-- Header merged into container -->
+            <header class="track-header">
+                <h1 class="track-title">Order Tracking.</h1>
+                <p class="track-subtitle">Monitor your premium delivery every step of the way.</p>
+            </header>
+
+            <!-- Search Area -->
+            <div class="track-search-card">
+                <h3 class="card-title">Track Your Package</h3>
+                <div class="track-input-group" style="margin-top: 20px;">
+                    <input type="text" id="order-id-input" placeholder="e.g. MART-123456789" required>
+                    <button onclick="trackOrder()" id="track-btn" class="btn-primary" style="padding: 16px 40px; margin: 0; white-space: nowrap;">Track Order</button>
+                </div>
+                <p class="track-error" id="track-error"></p>
+                <p class="search-hint" style="margin-top: 15px; font-size: 0.85rem; color: var(--text-muted);">You can find your Order ID in your confirmation email.</p>
+            </div>
+
+            <!-- Results Area (Hidden by default) -->
+            <div id="track-results" class="track-results-area" style="display: none;">
+                <div class="status-summary">
+                    <div class="summary-item">
+                        <span class="label">Status:</span>
+                        <span id="res-status" class="value status-badge">---</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="label">Order Date:</span>
+                        <span id="res-date" class="value">---</span>
+                    </div>
+                </div>
+
+                <!-- Timeline Visualifier -->
+                <div class="track-timeline">
+                    <!-- Step 1: Processing -->
+                    <div class="timeline-step" id="step-processing">
+                        <div class="step-circle">1</div>
+                        <div class="step-content">
+                            <h4 class="step-title">Order Processing</h4>
+                            <p class="step-desc">We've received your order and are currently verifying authenticity.</p>
+                        </div>
+                    </div>
+                    <!-- Step 2: Shipped -->
+                    <div class="timeline-step" id="step-shipped">
+                        <div class="step-circle">2</div>
+                        <div class="step-content">
+                            <h4 class="step-title">Dispatched</h4>
+                            <p class="step-desc">Your premium package has left our distribution center.</p>
+                        </div>
+                    </div>
+                    <!-- Step 3: Delivered -->
+                    <div class="timeline-step" id="step-delivered">
+                        <div class="step-circle">3</div>
+                        <div class="step-content">
+                            <h4 class="step-title">Delivered</h4>
+                            <p class="step-desc">The package has safely arrived at your destination.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Mini-List -->
+                <div class="order-details-mini" id="res-items">
+                    <!-- Loaded from Firebase -->
+                </div>
+            </div>
+
+            <!-- Error State -->
+            <div id="track-error" class="track-error-message" style="display: none;">
+                <p>⚠️ No order found with that ID. Please check and try again.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <p>&copy; 2026 MartCart. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/index.js"></script>
+    <script src="js/track-order.js"></script>
+</body>
+
+</html>

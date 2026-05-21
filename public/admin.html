@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | MartCart Premium</title>
+    <!-- Import Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+        rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/admin.css">
+
+    <script>
+        // Check theme IMMEDIATELY to prevent white flash
+        if (localStorage.getItem('martcart-theme') === 'dark') {
+            document.documentElement.classList.add('dark-theme');
+        }
+    </script>
+
+    <!-- Firebase Compat SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-storage-compat.js"></script>
+    <script src="js/firebase-init.js"></script>
+</head>
+
+<body>
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+        <div class="nav-logo">
+            <a href="index.html">MARTCART <span style="font-size: 0.8rem; letter-spacing: 0;">ADMIN</span></a>
+        </div>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#" class="active" onclick="showTab(event, 'orders')">Orders</a>
+            <a href="#" onclick="showTab(event, 'inventory')">Inventory</a>
+            <a href="#" onclick="showTab(event, 'newsletter')">Newsletter</a>
+            <a href="index.html" class="back-link">Back to Store</a>
+        </div>
+
+        <div class="nav-actions">
+            <div id="user-status">
+                <p id="admin-user-name" style="font-weight: 700; color: var(--accent-gold);"></p>
+                <button onclick="logoutAdmin()" class="nav-logout-link" style="color: var(--text-muted);">Logout</button>
+            </div>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= ADMIN CONTENT ================= -->
+    <main class="admin-main">
+        <!-- Tab 1: Orders Management -->
+        <section id="orders-tab" class="admin-tab">
+            <div class="admin-header">
+                <h1 class="admin-title">Customer Orders.</h1>
+                <div class="admin-stats">
+                    <div class="stat-card">
+                        <p class="stat-label">Total Revenue</p>
+                        <h2 id="stat-total-sales" class="stat-value">₦0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <p class="stat-label">Active Orders</p>
+                        <h2 id="stat-active-orders" class="stat-value">0</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="orders-table-container">
+                <table class="orders-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Date</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-orders-list">
+                        <!-- Loaded from Firebase -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Tab 2: Inventory Upload (The Big Feature!) -->
+        <section id="inventory-tab" class="admin-tab" style="display: none;">
+            <div class="admin-header">
+                <h1 class="admin-title">Manage Inventory.</h1>
+                <p class="admin-subtitle">Drop the latest heat directly to your shop.</p>
+            </div>
+
+            <div class="inventory-layout">
+                <!-- Upload Form -->
+                <div class="upload-card">
+                    <h3 class="card-title">Upload New Sneaker</h3>
+                    <form id="upload-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Sneaker Name</label>
+                                <input type="text" id="p-name" placeholder="Enter sneaker name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Brand</label>
+                                <select id="p-brand" required>
+                                    <option value="NIKE">Nike</option>
+                                    <option value="ADIDAS">Adidas</option>
+                                    <option value="PUMA">Puma</option>
+                                    <option value="NEW BALANCE">New Balance</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Price (₦)</label>
+                                <input type="number" id="p-price" placeholder="Enter value" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Category</label>
+                                <select id="p-category" required>
+                                    <option value="lifestyle">Lifestyle</option>
+                                    <option value="classics">Classics</option>
+                                    <option value="sports">Sports</option>
+                                    <option value="running">Running</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-top: 20px;">
+                            <label>Product Description</label>
+                            <textarea id="p-desc" rows="4" placeholder="Provide comprehensive product details, materials, and styling notes..."
+                                required></textarea>
+                        </div>
+
+                        <div class="form-group" style="margin-top: 20px;">
+                            <label>Product Images (Choose 4 High-Res Drop Photos)</label>
+                            <div class="file-inputs-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;">
+                                <input type="file" id="p-file-1" accept="image/*" required style="font-size: 0.8rem; padding: 10px; border: 1px solid var(--border-color); border-radius: 8px;">
+                                <input type="file" id="p-file-2" accept="image/*" required style="font-size: 0.8rem; padding: 10px; border: 1px solid var(--border-color); border-radius: 8px;">
+                                <input type="file" id="p-file-3" accept="image/*" required style="font-size: 0.8rem; padding: 10px; border: 1px solid var(--border-color); border-radius: 8px;">
+                                <input type="file" id="p-file-4" accept="image/*" required style="font-size: 0.8rem; padding: 10px; border: 1px solid var(--border-color); border-radius: 8px;">
+                            </div>
+                        </div>
+
+                        <button type="submit" id="upload-btn" class="btn-primary"
+                            style="width: 100%; margin-top: 30px;">
+                            UPLOAD TO SHOP
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Live Inventory List -->
+                <div class="inventory-list-card">
+                    <h3 class="card-title">Live Products</h3>
+                    <div id="new-products-list" class="mini-inventory-list">
+                        <!-- Loaded from products collection -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 3: Newsletter Management -->
+        <section id="newsletter-tab" class="admin-tab" style="display: none;">
+            <div class="admin-header">
+                <h1 class="admin-title">Newsletter Club.</h1>
+                <p class="admin-subtitle">Your exclusive list of premium subscribers.</p>
+                <div class="stat-card" style="margin-top:20px; max-width: 250px;">
+                    <p class="stat-label">Total Subscribers</p>
+                    <h2 id="stat-subscribers" class="stat-value">0</h2>
+                </div>
+            </div>
+
+            <div class="newsletter-list-card">
+                <div id="subscribers-list">
+                    <!-- Loaded from newsletter collection -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/admin.js"></script>
+</body>
+
+</html>

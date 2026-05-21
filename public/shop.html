@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | MartCart Premium Sneakers</title>
+    <!-- Import Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+        rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/shop.css">
+    <script>
+        // Check theme IMMEDIATELY to prevent white flash
+        if (localStorage.getItem('martcart-theme') === 'dark') {
+            document.documentElement.classList.add('dark-theme');
+        }
+    </script>
+
+    <!-- Firebase Compat SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-init.js"></script>
+</head>
+
+<body>
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+        <div class="nav-logo">
+            <a href="index.html">MARTCART.</a>
+        </div>
+
+        <div class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="shop.html" class="active">Shop</a>
+            <a href="index.html#brands">Brands</a>
+        </div>
+
+        <div class="nav-actions">
+            <div class="nav-search">
+                <input type="text" id="search-input" placeholder="Search sneakers...">
+                <button type="button" id="search-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+            </div>
+            <div id="user-status">
+                <a href="login.html" class="nav-login-btn">Login</a>
+            </div>
+            <a href="cart.html" class="cart-icon">Cart (0)</a>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= SHOP HEADER ================= -->
+    <header class="shop-header">
+        <div class="shop-header-content">
+            <h1 class="shop-title">The Collection.</h1>
+            <p class="shop-subtitle">Discover our hand-picked selection of the world's most exclusive footwear.</p>
+        </div>
+    </header>
+
+    <!-- ================= SHOP MAIN AREA ================= -->
+    <main class="shop-main">
+        <!-- Mobile Filter Toggle Button -->
+        <button id="mobile-filter-btn" class="btn-secondary" style="display: none; width: 100%; margin-bottom: 20px;"
+            onclick="toggleFilters()">
+            Filter Products
+        </button>
+
+        <div class="shop-container">
+            <!-- Sidebar Filters Area -->
+            <aside class="shop-sidebar" id="shopSidebar">
+                <!-- Close button for mobile sidebar -->
+                <div class="sidebar-header"
+                    style="display: none; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3 class="filter-title" style="margin-bottom: 0;">Filters</h3>
+                    <button onclick="toggleFilters()"
+                        style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
+                </div>
+                <!-- Category Filter -->
+                <div class="filter-group">
+                    <h3 class="filter-title">Category</h3>
+                    <ul class="filter-list">
+                        <li><label class="filter-item"><input type="checkbox" value="lifestyle"> Lifestyle</label></li>
+                        <li><label class="filter-item"><input type="checkbox" value="classics"> Classics</label></li>
+                        <li><label class="filter-item"><input type="checkbox" value="sports"> Sports</label></li>
+                        <li><label class="filter-item"><input type="checkbox" value="running"> Running</label></li>
+                    </ul>
+                </div>
+
+                <!-- Brand Filter -->
+                <div class="filter-group">
+                    <h3 class="filter-title">Brand</h3>
+                    <ul class="filter-list">
+                        <li><label class="filter-item"><input type="checkbox" value="nike"> Nike</label></li>
+                        <li><label class="filter-item"><input type="checkbox" value="adidas"> Adidas</label></li>
+                        <li><label class="filter-item"><input type="checkbox" value="puma"> Puma</label></li>
+                        <li><label class="filter-item"><input type="checkbox" value="new balance"> New Balance</label></li>
+                    </ul>
+                </div>
+
+                <!-- Price Filter (Premium Slider) -->
+                <div class="filter-group">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3 class="filter-title" style="margin-bottom: 0;">Price Range</h3>
+                        <span id="currentPriceDisplay" style="font-weight: 700; color: var(--accent-gold); font-size: 0.9rem;">₦300,000</span>
+                    </div>
+                    <div class="price-slider-container">
+                        <input type="range" id="priceSlider" min="0" max="300000" step="5000" value="300000" style="width: 100%; accent-color: var(--accent-gold);">
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-top: 5px; font-size: 0.8rem; color: var(--text-muted);">
+                        <span>₦0</span>
+                        <span>₦300k+</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Product Grid Area -->
+            <div class="shop-content">
+
+
+                <!-- The Actual Grid where products will load -->
+                <div class="shop-grid" id="productGrid">
+                    <!-- Products injected by shop.js -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col brand-col">
+                <h2 class="footer-logo">MARTCART.</h2>
+                <p class="footer-desc">Curating the world's most exclusive footwear. Authenticity guaranteed.</p>
+            </div>
+            <div class="footer-col">
+                <h3 class="footer-heading">Connect</h3>
+                <ul class="footer-links">
+                    <li><a href="https://www.instagram.com/talentz__jnr?igsh=MXR3OW42cHowcjhjNg%3D%3D&utm_source=qr"
+                            target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                    <li><a href="https://x.com/talentz_artz?s=21" target="_blank" rel="noopener noreferrer">X / Twitter</a></li>
+                    <li><a href="https://www.tiktok.com/@talentzart?_r=1&_d=e94g57jc8a7h7f" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 MartCart. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/index.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/shop.js"></script>
+</body>
+
+</html>

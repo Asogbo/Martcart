@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | MartCart Premium</title>
+    <!-- Import Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+        rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/contact.css">
+    <script>
+        // Check theme IMMEDIATELY to prevent white flash
+        if (localStorage.getItem('martcart-theme') === 'dark') {
+            document.documentElement.classList.add('dark-theme');
+        }
+    </script>
+
+    <!-- Firebase Compat SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-init.js"></script>
+</head>
+
+<body>
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+        <div class="nav-logo">
+            <a href="index.html">MARTCART.</a>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+        </div>
+        <div class="nav-actions">
+            <a href="cart.html" class="cart-icon">Cart (0)</a>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= CONTACT HEADER ================= -->
+    <header class="contact-header">
+        <div class="contact-header-content">
+            <h1 class="contact-title">Direct Connection.</h1>
+            <p class="contact-subtitle">Speak with our premium curators for a personalized experience.</p>
+        </div>
+    </header>
+
+    <!-- ================= CONTACT MAIN ================= -->
+    <main class="contact-main">
+        <div class="contact-container">
+            <div class="contact-layout">
+                <!-- Left: Contact Form -->
+                <div class="contact-form-card">
+                    <h3 class="card-title">Send a Message</h3>
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label for="c-name">Full Name</label>
+                            <input type="text" id="c-name" placeholder="Your Full Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="c-email">Email Address</label>
+                            <input type="email" id="c-email" placeholder="Your Email Address" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="c-subject">Subject</label>
+                            <input type="text" id="c-subject" placeholder="Order Inquiry" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="c-message">How can we help?</label>
+                            <textarea id="c-message" rows="5" placeholder="Your premium message..." required></textarea>
+                        </div>
+                        <button type="submit" id="contact-btn" class="btn-primary auth-submit"
+                            style="width: 100%;">Dispatch Message</button>
+                    </form>
+                    <div id="contact-status" class="contact-status"
+                        style="margin-top: 15px; text-align: center; font-weight: 500;"></div>
+                </div>
+
+                <!-- Right: Contact Info -->
+                <aside class="contact-info-section">
+                    <div class="info-card">
+                        <h3 class="info-title">Global Reach</h3>
+                        <p class="info-text">Serving the world's most discerning collectors with local expertise.</p>
+
+                        <div class="info-item">
+                            <span class="info-icon">📍</span>
+                            <div class="info-content">
+                                <h4>Showroom</h4>
+                                <p>Ologuneru, Ibadan, Oyo State, Nigeria</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <span class="info-icon">📞</span>
+                            <div class="info-content">
+                                <h4>Private Line</h4>
+                                <p>+234 8140506070</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <span class="info-icon">⏰</span>
+                            <div class="info-content">
+                                <h4>Curator Hours</h4>
+                                <p>Mon - Fri: 9:00 AM - 6:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-connect">
+                        <h3 class="info-title">Stay Connected</h3>
+                        <div class="social-links-grid">
+                            <a href="https://www.instagram.com/talentz__jnr?igsh=MXR3OW42cHowcjhjNg%3D%3D&utm_source=qr"
+                                target="_blank" class="social-pill">Instagram</a>
+                            <a href="https://x.com/talentz_artz?s=21" target="_blank" class="social-pill">X /
+                                Twitter</a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <p>&copy; 2026 MartCart. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/contact.js"></script>
+    <script src="js/index.js"></script>
+</body>
+
+</html>

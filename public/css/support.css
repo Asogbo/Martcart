@@ -1,0 +1,147 @@
+/* css/support.css */
+
+/* =========================================
+   DARK THEME VARIABLES (Midnight Edition)
+   ========================================= */
+.dark-theme {
+    --bg-main: #0a0a0a;
+    --bg-card: #121212;
+    --text-main: #ffffff;
+    --text-muted: #a0a0a0;
+    --accent-primary: #ffffff;
+    --accent-secondary: #1f1f1f;
+    --text-on-accent: #000000;
+}
+
+.dark-theme .contrast-section {
+    background-color: var(--accent-secondary);
+}
+
+.dark-theme .size-table td {
+    border-color: rgba(255, 255, 255, 0.05);
+}
+
+.support-hero {
+    padding: 120px 20px 80px;
+    background: radial-gradient(circle at 50% 100%, rgba(197, 160, 89, 0.08), transparent 60%);
+    text-align: center;
+}
+
+.support-title {
+    font-family: var(--font-serif);
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+}
+
+.support-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+}
+
+.support-section {
+    padding: 100px 50px;
+    display: flex;
+    justify-content: center;
+}
+
+.section-container {
+    max-width: 900px;
+    width: 100%;
+}
+
+.section-heading {
+    font-family: var(--font-serif);
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+}
+
+.contrast-section {
+    background-color: var(--accent-secondary);
+}
+
+/* FAQ Items */
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.faq-item h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: var(--accent-gold);
+}
+
+.faq-item p {
+    color: var(--text-muted);
+}
+
+/* Support Cards */
+.support-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.support-card {
+    background-color: var(--bg-card);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+}
+
+.support-card h4 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+}
+
+.support-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* Size Table */
+.size-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 30px;
+}
+
+.size-table th {
+    text-align: left;
+    padding: 20px;
+    border-bottom: 2px solid var(--accent-gold);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+.size-table td {
+    padding: 20px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    font-weight: 500;
+}
+
+.guide-intro {
+    margin-bottom: 20px;
+    color: var(--text-muted);
+}
+
+@media (max-width: 600px) {
+    .support-hero {
+        padding: 80px 20px 40px;
+    }
+
+    .support-title {
+        font-size: 2.5rem;
+    }
+
+    .support-section {
+        padding: 60px 20px;
+    }
+
+    .section-heading {
+        font-size: 2rem;
+    }
+}

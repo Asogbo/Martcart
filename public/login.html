@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | MartCart Premium</title>
+    <!-- Import Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+        rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/login.css">
+    <script>
+        // Check theme IMMEDIATELY to prevent white flash
+        if (localStorage.getItem('martcart-theme') === 'dark') {
+            document.documentElement.classList.add('dark-theme');
+        }
+    </script>
+
+    <!-- Firebase Compat SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-init.js"></script>
+</head>
+
+<body>
+    <!-- ================= AUTH CONTAINER ================= -->
+    <div class="auth-wrapper">
+        <div class="auth-container">
+        <div class="auth-card">
+            <!-- Error Message Box -->
+            <div id="error-message" class="error-message"></div>
+
+            <div class="auth-header">
+                <p style="font-weight: 700; font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 20px; color: var(--text-main); text-transform: uppercase;">MARTCART.</p>
+                <h1>Welcome Back</h1>
+                <p>Log in to access exclusive sneakers.</p>
+            </div>
+
+            <form id="login-form" onsubmit="event.preventDefault(); loginButton();">
+                <div class="input-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="login-password">Password</label>
+                    <div class="password-container">
+                        <input type="password" id="login-password" placeholder="Enter your password" required>
+                        <svg class="pwd-toggle-icon" onclick="togglePasswordVisibility('login-password', this)" viewBox="0 0 24 24">
+                            <path class="eye" d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle class="eye-pupil" cx="12" cy="12" r="3"></circle>
+                            <path class="eye-slash" d="M2 2l20 20"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <a href="#" class="forgot-password" onclick="forgotPassword()">Forgot password?</a>
+
+                <button type="submit" class="btn-primary">LOGIN</button>
+            </form>
+
+            <div class="auth-footer">
+                Don't have an account? <a href="signup.html">Sign Up here</a><br><br>
+                <a href="index.html" style="font-size: 0.85rem; color: var(--text-main);">← Back to MartCart</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/index.js"></script>
+    <script src="js/login.js"></script>
+</body>
+
+</html>

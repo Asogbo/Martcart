@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | MartCart Premium</title>
+    <!-- Import Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+        rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/product.css">
+    <script>
+        // Check theme IMMEDIATELY to prevent white flash
+        if (localStorage.getItem('martcart-theme') === 'dark') {
+            document.documentElement.classList.add('dark-theme');
+        }
+    </script>
+
+    <!-- Firebase Compat SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-init.js"></script>
+</head>
+
+<body>
+    <!-- ================= NAVBAR (Same as Landing) ================= -->
+    <nav class="navbar">
+        <div class="nav-logo">
+            <a href="index.html">MARTCART.</a>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+        </div>
+        <div class="nav-actions">
+            <a href="cart.html" class="cart-icon">Cart (0)</a>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= PRODUCT MAIN ================= -->
+    <main class="product-page-main">
+        <div class="product-container">
+            <!-- Left: Image Gallery -->
+            <div class="product-gallery">
+                <div class="main-image-container">
+                    <img id="main-product-img" src="" alt="Premium Sneaker" class="main-img">
+                </div>
+                <div class="thumbnail-grid" id="thumbnails">
+                    <!-- Loaded dynamically via js/product.js -->
+                </div>
+            </div>
+
+            <!-- Right: Product Info -->
+            <div class="product-info-section">
+                <div class="product-header">
+                    <p class="p-brand">LOADING...</p>
+                    <h1 class="p-title">PREMIUM SNEAKER</h1>
+                    <p class="p-price">₦0</p>
+                </div>
+
+                <div class="product-description">
+                    <h3 class="desc-title">Story & Detail</h3>
+                    <p class="desc-text">Gathering the luxury details of this drop...</p>
+                </div>
+
+                <!-- Size Selection Area -->
+                <div class="product-selection">
+                    <h3 class="selection-label">Select Your Size <a href="support.html#sizes" class="size-guide-link">(Size Guide)</a></h3>
+                    <div class="size-grid" id="size-grid">
+                        <button class="size-btn" onclick="selectSize(this)">37</button>
+                        <button class="size-btn" onclick="selectSize(this)">38</button>
+                        <button class="size-btn" onclick="selectSize(this)">39</button>
+                        <button class="size-btn" onclick="selectSize(this)">40</button>
+                        <button class="size-btn" onclick="selectSize(this)">41</button>
+                        <button class="size-btn" onclick="selectSize(this)">42</button>
+                        <button class="size-btn" onclick="selectSize(this)">43</button>
+                        <button class="size-btn" onclick="selectSize(this)">44</button>
+                        <button class="size-btn" onclick="selectSize(this)">45</button>
+                    </div>
+                </div>
+
+                <!-- CTA Actions -->
+                <div class="product-actions">
+                    <button class="add-cart-btn btn-secondary">ADD TO CART</button>
+                    <button class="buy-now-btn btn-primary">BUY NOW</button>
+                </div>
+
+                <!-- Trust Badges -->
+                <div class="trust-footer" style="padding:20px 0; border-top:1px solid #f0f0f0; margin-top:40px;">
+                    <p style="font-size:0.8rem; color:var(--text-muted);"><span style="color:var(--accent-gold);">✔</span> Authenticity Guaranteed</p>
+                    <p style="font-size:0.8rem; color:var(--text-muted);"><span style="color:var(--accent-gold);">✔</span> Insured Premium Shipping</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/index.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/product.js"></script>
+</body>
+
+</html>

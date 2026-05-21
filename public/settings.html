@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account | MartCart Premium</title>
+    <!-- Import Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+        rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/settings.css">
+    <script>
+        // Check theme IMMEDIATELY to prevent white flash
+        if (localStorage.getItem('martcart-theme') === 'dark') {
+            document.documentElement.classList.add('dark-theme');
+        }
+    </script>
+
+    <!-- Firebase Compat SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-init.js"></script>
+</head>
+
+<body>
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+        <div class="nav-logo">
+            <a href="index.html">MARTCART.</a>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+        </div>
+        <div class="nav-actions">
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+            <button onclick="logoutUser()" class="nav-logout-link">Logout</button>
+        </div>
+    </nav>
+
+    <!-- ================= SETTINGS MAIN ================= -->
+    <main class="settings-main">
+        <div class="settings-container">
+            <!-- Sidebar Navigation -->
+            <aside class="settings-sidebar">
+                <h1 class="settings-title">My Account.</h1>
+                <ul class="settings-nav-list">
+                    <li class="active"><a href="#orders"><i class="icon">📦</i> Order History</a></li>
+                    <li><a href="#profile"><i class="icon">👤</i> Profile Details</a></li>
+                    <li><a href="#security"><i class="icon">🔒</i> Security</a></li>
+                    <li><a href="#preferences"><i class="icon">🎨</i> Preferences</a></li>
+                </ul>
+            </aside>
+
+            <!-- Main Content Area -->
+            <div class="settings-content">
+                
+                <!-- Orders Section -->
+                <div id="orders" class="settings-section">
+                    <h3>Recent Orders</h3>
+                    <p class="section-desc">Track and review your luxury sneaker purchases.</p>
+                    <div id="orders-list" class="orders-list">
+                        <!-- Loaded dynamically from js/settings.js -->
+                        <p style="color:var(--text-muted)">Loading your receipts...</p>
+                    </div>
+                </div>
+
+                <hr class="settings-divider">
+
+                <!-- Profile Section -->
+                <div id="profile" class="settings-section">
+                    <h3>Profile Details</h3>
+                    <p class="section-desc">Manage your public information.</p>
+                    <form id="profileForm" class="settings-form">
+                        <div class="form-group">
+                            <label for="updateName">Full Name</label>
+                            <input type="text" id="updateName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="displayEmail">Email Address</label>
+                            <input type="email" id="displayEmail" disabled>
+                        </div>
+                        <button type="submit" class="btn-save">Save Changes</button>
+                    </form>
+                </div>
+
+                <hr class="settings-divider">
+
+                <!-- Security Section -->
+                <div id="security" class="settings-section">
+                    <h3>Security</h3>
+                    <p class="section-desc">Update your password to keep your account secure.</p>
+                    <form id="passwordForm" class="settings-form">
+                        <div class="form-group">
+                            <label for="currentPassword">Current Password</label>
+                            <div class="password-container">
+                                <input type="password" id="currentPassword" required>
+                                <svg class="pwd-toggle-icon" onclick="togglePasswordVisibility('currentPassword', this)" viewBox="0 0 24 24">
+                                    <path class="eye" d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle class="eye-pupil" cx="12" cy="12" r="3"></circle>
+                                    <path class="eye-slash" d="M2 2l20 20"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="newPassword">New Password</label>
+                            <div class="password-container">
+                                <input type="password" id="newPassword" required>
+                                <svg class="pwd-toggle-icon" onclick="togglePasswordVisibility('newPassword', this)" viewBox="0 0 24 24">
+                                    <path class="eye" d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle class="eye-pupil" cx="12" cy="12" r="3"></circle>
+                                    <path class="eye-slash" d="M2 2l20 20"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm New Password</label>
+                            <div class="password-container">
+                                <input type="password" id="confirmPassword" required>
+                                <svg class="pwd-toggle-icon" onclick="togglePasswordVisibility('confirmPassword', this)" viewBox="0 0 24 24">
+                                    <path class="eye" d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle class="eye-pupil" cx="12" cy="12" r="3"></circle>
+                                    <path class="eye-slash" d="M2 2l20 20"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-save">Update Password</button>
+                    </form>
+                </div>
+
+                <hr class="settings-divider">
+
+                <!-- Preferences Section -->
+                <div id="preferences" class="settings-section">
+                    <h3>Global Theme</h3>
+                    <p class="section-desc">Customize your shopping experience.</p>
+                    <div class="theme-options">
+                        <div class="theme-card" id="lightTheme">
+                            <div class="theme-preview light"></div>
+                            <p>Luxury White</p>
+                        </div>
+                        <div class="theme-card" id="darkTheme">
+                            <div class="theme-preview dark"></div>
+                            <p>Midnight Mode</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <p style="text-align: center; color: var(--text-muted); padding: 40px 0;">&copy; 2026 MartCart. All Rights Reserved.</p>
+    </footer>
+
+    <script src="js/index.js"></script> <!-- Required for logoutUser function -->
+    <script src="js/settings.js"></script>
+</body>
+
+</html>

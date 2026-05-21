@@ -1,0 +1,368 @@
+/* css/admin.css - PREMIUM OVERHAUL */
+
+.admin-main {
+    padding: 120px 5% 50px 5%;
+    background-color: var(--bg-main);
+    min-height: 100vh;
+}
+
+/* -------------------------------------
+   STATS STYLING
+-------------------------------------- */
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-bottom: 50px;
+}
+
+.stat-card {
+    background: var(--bg-card);
+    padding: 35px 30px;
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.03);
+    text-align: center;
+    border: 1px solid rgba(0,0,0,0.04);
+    transition: var(--transition-smooth);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.07);
+}
+
+.stat-label {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.stat-value {
+    font-family: var(--font-serif);
+    font-size: 2.8rem;
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+
+/* -------------------------------------
+   TABLE STYLING (Stripe-esque)
+-------------------------------------- */
+.orders-table-container {
+    background: var(--bg-card);
+    border-radius: 20px;
+    overflow-x: auto;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.04);
+    border: 1px solid rgba(0,0,0,0.02);
+}
+
+.admin-table, .orders-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.admin-table th, .orders-table th {
+    background-color: var(--accent-secondary);
+    padding: 22px 25px;
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+}
+
+.admin-table td, .orders-table td {
+    padding: 22px 25px;
+    border-bottom: 1px solid var(--accent-secondary);
+    font-size: 0.95rem;
+    color: var(--text-main);
+    transition: background-color 0.2s ease;
+    white-space: nowrap;
+}
+
+.orders-table tbody tr:hover td {
+    background-color: var(--accent-secondary);
+}
+
+.status-badge {
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.status-processing { background-color: rgba(241, 196, 15, 0.15); color: #B7950B; }
+.status-shipped { background-color: rgba(46, 204, 113, 0.15); color: #239B56; }
+.status-delivered { background-color: rgba(52, 152, 219, 0.15); color: #2980B9; }
+
+.status-dropdown {
+    background: var(--accent-secondary);
+    color: var(--text-main);
+    border: 1px solid var(--text-muted);
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-family: inherit;
+    text-transform: uppercase;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.status-dropdown:focus {
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.15);
+}
+
+.btn-status-toggle {
+    background: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--text-muted);
+    padding: 8px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.btn-status-toggle:hover {
+    background: var(--text-main);
+    color: var(--bg-card);
+    border-color: var(--text-main);
+}
+
+
+/* -------------------------------------
+   INVENTORY LAYOUT
+-------------------------------------- */
+.inventory-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+}
+
+.upload-card, .inventory-list-card, .newsletter-list-card {
+    background: var(--bg-card);
+    padding: 45px;
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.04);
+    height: fit-content;
+    border: 1px solid rgba(0,0,0,0.02);
+}
+
+.card-title {
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    color: var(--text-main);
+}
+
+
+/* -------------------------------------
+   PREMIUM FORMS
+-------------------------------------- */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.form-group input, 
+.form-group select, 
+.form-group textarea {
+    width: 100%;
+    padding: 18px 20px;
+    background-color: var(--accent-secondary);
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    transition: var(--transition-smooth);
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    background-color: var(--bg-card);
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 0 4px rgba(197, 160, 89, 0.15);
+}
+
+.form-group textarea {
+    height: 120px;
+    resize: none;
+}
+
+
+/* -------------------------------------
+   NEWSLETTER LIST
+-------------------------------------- */
+.sub-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--accent-secondary);
+    align-items: center;
+}
+
+.sub-email { 
+    font-weight: 600; 
+    font-size: 1.05rem;
+}
+.sub-date { 
+    color: var(--text-muted); 
+    font-size: 0.8rem; 
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* -------------------------------------
+   ANIMATIONS & RESPONSIVE
+-------------------------------------- */
+.admin-tab {
+    animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); filter: blur(4px); }
+    to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+/* -------------------------------------
+   DARK MODE OVERRIDES
+-------------------------------------- */
+.dark-theme .stat-card,
+.dark-theme .orders-table-container,
+.dark-theme .upload-card,
+.dark-theme .inventory-list-card,
+.dark-theme .newsletter-list-card {
+    background-color: var(--bg-card);
+    border: 1px solid rgba(255,255,255,0.03);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.dark-theme .admin-table th, .dark-theme .orders-table th {
+    background-color: rgba(255,255,255,0.03);
+}
+
+.dark-theme .status-dropdown {
+    background-color: var(--bg-card);
+    color: white;
+}
+
+.dark-theme .admin-table td, .dark-theme .orders-table td,
+.dark-theme .sub-item {
+    border-color: rgba(255,255,255,0.05);
+}
+
+.dark-theme .orders-table tbody tr:hover td {
+    background-color: rgba(255,255,255,0.03);
+}
+
+.dark-theme .form-group input,
+.dark-theme .form-group select,
+.dark-theme .form-group textarea {
+    background-color: rgba(255,255,255,0.05);
+    color: white;
+}
+
+@media (max-width: 1024px) {
+    .inventory-layout { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+    /* Prevent Newsletter Emails from smashing into Date */
+    .sub-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 15px 0;
+    }
+    .sub-email {
+        word-break: break-all;
+        font-size: 0.95rem;
+        line-height: 1.4;
+    }
+    .sub-date {
+        font-size: 0.75rem;
+    }
+
+    /* Convert Admin Tables into Vertical Mobile Cards */
+    .orders-table, .admin-table,
+    .orders-table tbody, .admin-table tbody,
+    .orders-table tr, .admin-table tr,
+    .orders-table td, .admin-table td {
+        display: block;
+        width: 100%;
+        white-space: normal; /* Removes the horizontal swiping! */
+    }
+
+    .orders-table thead, .admin-table thead {
+        display: none; /* Hide top headers on mobile */
+    }
+
+    .orders-table tr, .admin-table tr {
+        margin-bottom: 25px;
+        background-color: var(--bg-card);
+        border: 1px solid rgba(0,0,0,0.05);
+        border-radius: 16px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+        padding: 15px;
+    }
+    
+    .dark-theme .orders-table tr, .dark-theme .admin-table tr {
+        border-color: rgba(255,255,255,0.05);
+    }
+
+    .orders-table td, .admin-table td {
+        border-bottom: 1px solid rgba(0,0,0,0.03); 
+        padding: 12px 5px !important;
+        background-color: transparent !important; /* override hovers */
+        display: flex;
+        justify-content: space-between; /* Pushes content and label apart cleanly */
+        align-items: center;
+        text-align: right;
+    }
+
+    .dark-theme .orders-table td, .dark-theme .admin-table td {
+        border-bottom-color: rgba(255,255,255,0.02);
+    }
+
+    .orders-table td:last-child, .admin-table td:last-child {
+        border-bottom: none; /* remove bottom border on last item */
+    }
+
+    /* Secretly inject the Column Title back in as a label on the left! */
+    .orders-table td::before, .admin-table td::before {
+        content: attr(data-label);
+        font-weight: 800;
+        text-transform: uppercase;
+        font-size: 0.7rem;
+        letter-spacing: 1px;
+        color: var(--text-muted);
+        text-align: left;
+    }
+}

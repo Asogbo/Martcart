@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support | MartCart Help Center</title>
+    <!-- Import Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+        rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/support.css">
+    <script>
+        // Check theme IMMEDIATELY to prevent white flash
+        if (localStorage.getItem('martcart-theme') === 'dark') {
+            document.documentElement.classList.add('dark-theme');
+        }
+    </script>
+
+    <!-- Firebase Compat SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-init.js"></script>
+</head>
+
+<body>
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+        <div class="nav-logo">
+            <a href="index.html">MARTCART.</a>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="support.html" class="active">Support</a>
+        </div>
+        <div class="nav-actions">
+            <a href="cart.html" class="cart-icon">Cart (0)</a>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= SUPPORT HERO ================= -->
+    <header class="support-hero">
+        <h1 class="support-title">The Care Center.</h1>
+        <p class="support-subtitle">Premium assistance for every sneaker enthusiast.</p>
+    </header>
+
+    <!-- ================= SUPPORT SECTIONS ================= -->
+    <main>
+        <!-- Part 1: Quick Navigation -->
+        <section class="support-section">
+            <div class="section-container">
+                <div class="support-cards">
+                    <a href="#shipping" class="support-card" style="text-decoration:none;">
+                        <h4>📦 Shipping & Handling</h4>
+                        <p>Track packages and view protocols.</p>
+                    </a>
+                    <a href="#returns" class="support-card" style="text-decoration:none;">
+                        <h4>🔄 Returns & Exchanges</h4>
+                        <p>Learn about our 3-day return window.</p>
+                    </a>
+                    <a href="#sizes" class="support-card" style="text-decoration:none;">
+                        <h4>📏 The Size Guide</h4>
+                        <p>Find your perfect international fit.</p>
+                    </a>
+                    <a href="contact.html" class="support-card" style="text-decoration:none;">
+                        <h4>✉️ Direct Contact</h4>
+                        <p>Reach out securely to our team.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part 2: Detailed FAQ Sections -->
+        <section id="shipping" class="support-section contrast-section">
+            <div class="section-container">
+                <h2 class="section-heading">Shipping & Handling</h2>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <h3>Is delivery free?</h3>
+                        <p>Yes, MartCart offers complimentary premium insured shipping on all orders nationwide.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>How long does it take?</h3>
+                        <p>Standard delivery typically arrives within 1-3 business days. Every package undergoes a multi-point authentication check before shipment.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="returns" class="support-section">
+            <div class="section-container">
+                <h2 class="section-heading">Returns & Exchanges</h2>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <h3>What is your return policy?</h3>
+                        <p>We provide a 3-day return window for items in their original, unworn condition with all authenticity tags intact.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sizes" class="support-section contrast-section">
+            <div class="section-container">
+                <h2 class="section-heading">The Universal Size Guide</h2>
+                <p class="guide-intro">Finding your perfect fit across global brands.</p>
+                
+                <table class="size-table">
+                    <thead>
+                        <tr>
+                            <th>EU Size</th>
+                            <th>UK Size</th>
+                            <th>US Men's</th>
+                            <th>US Women's</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>37</td><td>4</td><td>4.5</td><td>6</td></tr>
+                        <tr><td>38</td><td>5</td><td>5.5</td><td>7</td></tr>
+                        <tr><td>39</td><td>6</td><td>6.5</td><td>8</td></tr>
+                        <tr><td>40</td><td>6.5</td><td>7</td><td>9</td></tr>
+                        <tr><td>41</td><td>7.5</td><td>8</td><td>9.5</td></tr>
+                        <tr><td>42</td><td>8</td><td>8.5</td><td>10</td></tr>
+                        <tr><td>43</td><td>9</td><td>9.5</td><td>11</td></tr>
+                        <tr><td>44</td><td>9.5</td><td>10</td><td>12</td></tr>
+                        <tr><td>45</td><td>10.5</td><td>11</td><td>13</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <p style="text-align: center; color: var(--text-muted); padding: 40px 0;">&copy; 2026 MartCart. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/index.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About MartCart | Our Story</title>
+    <!-- Import Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+        rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/about.css">
+    <script>
+        // Check theme IMMEDIATELY to prevent white flash
+        if (localStorage.getItem('martcart-theme') === 'dark') {
+            document.documentElement.classList.add('dark-theme');
+        }
+    </script>
+
+    <!-- Firebase Compat SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-init.js"></script>
+</head>
+
+<body>
+    <!-- ================= NAVBAR (Copied from Landing) ================= -->
+    <nav class="navbar">
+        <div class="nav-logo">
+            <a href="index.html">MARTCART.</a>
+        </div>
+
+        <div class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="#">Brands</a>
+        </div>
+
+        <div class="nav-actions">
+            <div class="nav-search">
+                <input type="text" id="search-input" placeholder="Search sneakers...">
+                <button type="button" id="search-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+            </div>
+            <div id="user-status">
+                <a href="login.html" class="nav-login-btn">Login</a>
+            </div>
+            <a href="cart.html" class="cart-icon">Cart (0)</a>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= EDITORIAL HERO ================= -->
+    <section class="about-hero">
+        <div class="about-hero-content">
+            <span class="about-tag">Est. 2026</span>
+            <h1 class="about-hero-title">Beyond the <span class="highlight">Box.</span></h1>
+            <p class="about-hero-subtitle">MartCart is a curated sanctuary for those who view footwear as high art.</p>
+        </div>
+        <div class="hero-scroll-indicator">
+            <div class="scroll-dot"></div>
+        </div>
+    </section>
+
+    <!-- ================= THE MANIFESTO ================= -->
+    <section class="manifesto-section">
+        <div class="manifesto-container">
+            <h2 class="manifesto-text">
+                "We don't just sell sneakers. We cultivate a <span class="highlight">culture</span> of authenticity and
+                uncompromising <span class="highlight">luxury</span>."
+            </h2>
+        </div>
+    </section>
+
+    <!-- ================= OUR STORY (Editorial Split) ================= -->
+    <section class="our-story editorial-split">
+        <div class="story-track">
+            <!-- Left: Sticky Text -->
+            <div class="story-sticky-text">
+                <div class="sticky-content">
+                    <h2 class="editorial-title">The Genesis</h2>
+                    <p class="story-p">
+                        MartCart was born out of a simple frustration: the sneaker world had become too loud, too fake,
+                        and too difficult to navigate.
+                    </p>
+                    <p class="story-p">
+                        We traveled the globe to connect with verified collectors and elite distributors, building a
+                        network that ensures every single stitch, sole, and lace that passes through our hands is 100%
+                        genuine.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right: Scrolling Images -->
+            <div class="story-scroll-images">
+                <div class="editorial-img-box">
+                    <img src="inventory2.jpeg" alt="Luxury sneaker details" class="editorial-img">
+                </div>
+                <div class="editorial-img-box">
+                    <img src="inventory.jpeg" alt="Collection detail" class="editorial-img">
+                    <div class="img-overlay-text">Curation is our soul.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= THE PILLARS (Brand Philosophy) ================= -->
+    <section class="pillars-section">
+        <div class="pillars-header">
+            <h2 class="section-title">The MartCart Pillars</h2>
+        </div>
+        <div class="pillars-grid">
+            <div class="pillar-card">
+                <div class="pillar-number">01</div>
+                <h3 class="pillar-name">Pure Authenticity</h3>
+                <p class="pillar-desc">Every shoe undergoes a multi-point inspection by specialists who live and breathe
+                    sneaker history.</p>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-number">02</div>
+                <h3 class="pillar-name">Global Curation</h3>
+                <p class="pillar-desc">We don't stock everything. We stock the right things. Our collection is
+                    hand-picked for the discerning eye.</p>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-number">03</div>
+                <h3 class="pillar-name">Luxury Experience</h3>
+                <p class="pillar-desc">From our digital interface to our premium packaging, every touchpoint is designed
+                    to feel spectacular.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CUSTOMER REVIEWS ================= -->
+    <section class="customer-reviews">
+        <div class="reviews-header">
+            <h2 class="section-title" style="text-align: center; margin-bottom: 50px;">The MartCart Experience.</h2>
+        </div>
+
+        <div class="reviews-grid">
+            <!-- Review 1 -->
+            <div class="review-card">
+                <div class="reviewer-profile">
+                    <img src="customer1.jpeg" alt="Reviewer 1" class="reviewer-img">
+                    <div>
+                        <h4 class="reviewer-name">Seye Asogbo 🇬🇧</h4>
+                        <div class="star-rating">
+                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="review-text">"The authentication process is unmatched. My Jordan 4s arrived fast, perfectly
+                    boxed, and completely legit. Highly recommend!"</p>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="review-card">
+                <div class="reviewer-profile">
+                    <img src="customer2.jpeg" alt="Reviewer 2" class="reviewer-img">
+                    <div>
+                        <h4 class="reviewer-name">Big Tee</h4>
+                        <div class="star-rating">
+                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="review-text">"Premium service from start to finish. I've bought three pairs of Dunks from them
+                    and the quality is flawless every single time."</p>
+            </div>
+
+            <div class="review-card">
+                <div class="reviewer-profile">
+                    <img src="review.jpeg" alt="Reviewer 2" class="reviewer-img">
+                    <div>
+                        <h4 class="reviewer-name">Dunya Lore</h4>
+                        <div class="star-rating">
+                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="review-text">"In the sneakers world, nobody badder than MARTCART, big ups to the team."</p>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="review-card">
+                <div class="reviewer-profile">
+                    <img src="customer3.jpeg" alt="Reviewer 3" class="reviewer-img">
+                    <div>
+                        <h4 class="reviewer-name">Kulture DC</h4>
+                        <div class="star-rating">
+                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="review-text">"Finally a trustworthy store in the sneaker game. The packaging alone feels like
+                    a true luxury experience."</p>
+            </div>
+
+            <!-- Review 4 -->
+            <div class="review-card">
+                <div class="reviewer-profile">
+                    <img src="customer4.jpeg" alt="Reviewer 4" class="reviewer-img">
+                    <div>
+                        <h4 class="reviewer-name">Kadelu Oluwole</h4>
+                        <div class="star-rating">
+                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="review-text">"Customer support helped me find my exact size in the Campus 00s. The shipping
+                    was incredibly fast."</p>
+            </div>
+
+            <!-- Review 5 -->
+            <div class="review-card">
+                <div class="reviewer-profile">
+                    <img src="customer5.jpeg" alt="Reviewer 5" class="reviewer-img">
+                    <div>
+                        <h4 class="reviewer-name">Investor Beejay</h4>
+                        <div class="star-rating">
+                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="review-text">"Best sneaker collection I've found online. The website runs incredibly smooth
+                    and the shoes are immaculate."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER (Copied from Landing) ================= -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col brand-col">
+                <h2 class="footer-logo">MARTCART.</h2>
+                <p class="footer-desc">Curating the world's most exclusive footwear. Authenticity guaranteed.</p>
+            </div>
+
+            <div class="footer-col">
+                <h3 class="footer-heading">Shop</h3>
+                <ul class="footer-links">
+                    <li><a href="shop.html?category=lifestyle">Lifestyle</a></li>
+                    <li><a href="shop.html?category=classics">Classics</a></li>
+                    <li><a href="shop.html?category=sports">Sports</a></li>
+                    <li><a href="shop.html?category=running">Running</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3 class="footer-heading">Support</h3>
+                <ul class="footer-links">
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="track-order.html">Track Order</a></li>
+                    <li><a href="support.html#shipping">Shipping FAQ</a></li>
+                    <li><a href="support.html#returns">Returns & Exchanges</a></li>
+                    <li><a href="support.html#sizes">Size Guide</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3 class="footer-heading">Connect</h3>
+                <ul class="footer-links">
+                    <li><a href="https://www.instagram.com/talentz__jnr?igsh=MXR3OW42cHowcjhjNg%3D%3D&utm_source=qr"
+                            target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                    <li><a href="https://x.com/talentz_artz?s=21" target="_blank" rel="noopener noreferrer">X /
+                            Twitter</a></li>
+                    <li><a href="https://www.tiktok.com/@talentzart?_r=1&_d=e94g57jc8a7h7f&sec_uid=MS4wLjABAAAA1PsIJBV7Ypm_qJnv1Z1lolSY52IJvMFLPcJOS3bWaF7ndRPv-HOf7uirsUU3cwUv&share_author_id=7069703931354956805&sharer_language=en&source=h5_m&u_code=e0djbi3809ei15&item_author_type=1&utm_source=copy&tt_from=copy&enable_checksum=1&utm_medium=ios&share_link_id=CF2F97DF-9CD7-4807-AC82-A62A07561AF4&user_id=7069703931354956805&sec_user_id=MS4wLjABAAAA1PsIJBV7Ypm_qJnv1Z1lolSY52IJvMFLPcJOS3bWaF7ndRPv-HOf7uirsUU3cwUv&social_share_type=4&ug_btm=b8727,b0&utm_campaign=client_share&share_app_id=1233"
+                            target="_blank" rel="noopener noreferrer">TikTok</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 MartCart. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/index.js"></script>
+</body>
+
+</html>

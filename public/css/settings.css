@@ -1,0 +1,325 @@
+/* =========================================
+   SETTINGS PAGE STYLES
+   ========================================= */
+
+.settings-main {
+    background-color: var(--bg-main);
+    padding: 80px 20px;
+    min-height: 80vh;
+}
+
+.settings-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    gap: 60px;
+    background-color: var(--bg-card);
+    padding: 60px;
+    border-radius: var(--border-radius-sm);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.03);
+}
+
+/* Sidebar Styling */
+.settings-sidebar {
+    width: 250px;
+    flex-shrink: 0;
+}
+
+.settings-title {
+    font-family: var(--font-serif);
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+    color: var(--text-main);
+}
+
+.settings-nav-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.settings-nav-list li a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    border-radius: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+    transition: var(--transition-smooth);
+}
+
+.settings-nav-list li.active a,
+.settings-nav-list li a:hover {
+    background-color: var(--accent-secondary);
+    color: var(--text-main);
+}
+
+.icon {
+    font-style: normal;
+    font-size: 1.1rem;
+}
+
+/* Content Area */
+.settings-content {
+    flex-grow: 1;
+}
+
+.settings-section {
+    margin-bottom: 50px;
+}
+
+.settings-section h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: var(--text-main);
+}
+
+.section-desc {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 30px;
+}
+
+.settings-divider {
+    border: none;
+    border-top: 1px solid var(--accent-secondary);
+    margin-bottom: 50px;
+}
+
+/* Form Styling */
+.settings-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    max-width: 500px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-group label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-main);
+}
+
+.form-group input {
+    padding: 15px;
+    background-color: var(--bg-main);
+    border: 1px solid var(--accent-secondary);
+    border-radius: 10px;
+    font-family: var(--font-main);
+    font-size: 1rem;
+    transition: var(--transition-smooth);
+}
+
+.form-group input:focus {
+    border-color: var(--accent-gold);
+    outline: none;
+}
+
+.form-group input:disabled {
+    cursor: not-allowed;
+    background-color: var(--accent-secondary);
+}
+
+.btn-save {
+    background-color: var(--text-main);
+    color: var(--bg-main);
+    border: none;
+    padding: 15px 30px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    width: fit-content;
+}
+
+.btn-save:hover {
+    background-color: var(--accent-primary);
+    transform: translateY(-2px);
+}
+
+/* Theme Selector */
+.theme-options {
+    display: flex;
+    gap: 20px;
+}
+
+.theme-card {
+    border: 2px solid transparent;
+    padding: 15px;
+    border-radius: 15px;
+    cursor: pointer;
+    text-align: center;
+    transition: var(--transition-smooth);
+    flex: 1;
+}
+
+.theme-card.active {
+    border-color: var(--accent-gold);
+}
+
+.theme-preview {
+    height: 80px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    border: 1px solid var(--accent-secondary);
+}
+
+.theme-preview.light {
+    background: #ffffff;
+}
+
+.theme-preview.dark {
+    background: #121212;
+}
+
+.theme-card p {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-main);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .settings-container {
+        flex-direction: column;
+        padding: 40px 20px;
+    }
+
+    .settings-sidebar {
+        width: 100%;
+        margin-bottom: 40px;
+    }
+
+    .settings-nav-list {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 15px;
+    }
+
+    .settings-nav-list li {
+        white-space: nowrap;
+    }
+}
+
+/* Order History Styles */
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.order-card {
+    background-color: var(--bg-main);
+    border: 1px solid var(--accent-secondary);
+    border-radius: 12px;
+    padding: 25px;
+    transition: var(--transition-smooth);
+}
+
+.order-card:hover {
+    border-color: var(--text-main);
+    transform: translateY(-2px);
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--accent-secondary);
+}
+
+.order-id {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.order-status {
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-processing {
+    background-color: rgba(255, 193, 7, 0.1);
+    color: #ffc107;
+}
+
+.status-delivered {
+    background-color: rgba(40, 167, 69, 0.1);
+    color: #28a745;
+}
+
+.order-items {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.order-item-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.order-item-img {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    object-fit: cover;
+    background-color: var(--accent-secondary);
+}
+
+.order-item-info h4 {
+    font-size: 1rem;
+    margin-bottom: 3px;
+    color: var(--text-main);
+}
+
+.order-item-info p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.order-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid var(--accent-secondary);
+}
+
+.order-total {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--text-main);
+}
+
+.empty-orders {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: var(--bg-main);
+    border: 2px dashed var(--accent-secondary);
+    border-radius: 12px;
+}
+
+.empty-orders p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 | Wrong Step | MartCart</title>
+    <!-- Import Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+        rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/index.css">
+    <script>
+        // Check theme IMMEDIATELY to prevent white flash
+        if (localStorage.getItem('martcart-theme') === 'dark') {
+            document.documentElement.classList.add('dark-theme');
+        }
+    </script>
+    <style>
+        .error-main {
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: var(--bg-primary);
+        }
+        .error-content {
+            max-width: 600px;
+            padding: 20px;
+        }
+        .error-badge {
+            display: inline-block;
+            background: var(--accent-gold);
+            color: black;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .error-title {
+            font-size: 3.5rem;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+        .error-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+        .highlight { font-style: italic; opacity: 0.8; }
+    </style>
+</head>
+
+<body>
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+        <div class="nav-logo">
+            <a href="index.html">MARTCART.</a>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+        </div>
+        <div class="nav-actions">
+            <a href="cart.html" class="cart-icon">Cart (0)</a>
+        </div>
+    </nav>
+
+    <!-- ================= 404 MAIN ================= -->
+    <main class="error-main">
+        <div class="error-content">
+            <span class="error-badge">404 ERROR</span>
+            <h1 class="error-title">A Wrong <span class="highlight">Step.</span></h1>
+            <p class="error-subtitle">The pair you're looking for seems to be out of stock or moved to a different wing of our collection.</p>
+            <div class="error-buttons">
+                <a href="index.html" class="btn-primary">Back to Home</a>
+                <a href="shop.html" class="btn-secondary" style="margin-left: 15px;">Shop Collection</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <p>&copy; 2026 MartCart. All Rights Reserved.</p>
+    </footer>
+
+    <script src="js/index.js"></script>
+</body>
+
+</html>

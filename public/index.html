@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MartCart | Welcome to Premium</title>
+  <!-- Import Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+    rel="stylesheet">
+  <!-- Main Home Page Styles -->
+  <link rel="stylesheet" href="css/index.css">
+  
+  <!-- INSTANT THEME CHECK (Zero-Wait) -->
+  <script>
+    if (localStorage.getItem('martcart-theme') === 'dark') {
+      document.documentElement.classList.add('dark-theme');
+    }
+  </script>
+
+  <!-- Firebase Compat SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-init.js"></script>
+</head>
+
+<body>
+  <!-- ================= NAVBAR ================= -->
+  <nav class="navbar">
+    <!-- Logo Area -->
+    <div class="nav-logo">
+      <a href="index.html">MARTCART.</a>
+    </div>
+
+    <!-- Center Links -->
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" class="active">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="index.html#brands">Brands</a>
+    </div>
+
+    <!-- Right Side Icons / Auth / Search -->
+    <div class="nav-actions">
+      <!-- Search Bar -->
+      <div class="nav-search">
+        <input type="text" id="search-input" placeholder="Search sneakers...">
+        <button type="button" id="search-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+      </div>
+      <!-- This will display "Login" or "Hi, [Name]" depending on Firebase status -->
+      <div id="user-status">
+        <a href="login.html" class="nav-login-btn">Login</a>
+      </div>
+
+      <a href="cart.html" class="cart-icon">
+        Cart (0)
+      </a>
+
+      <!-- Hamburger Menu (Mobile Only) -->
+      <div class="hamburger" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title" id="hero-title">Step Into<br><span class="highlight">Luxury.</span></h1>
+      <p class="hero-subtitle">The most exclusive, hand-picked sneakers in the world. Engineered for performance,
+        designed for style.</p>
+      <div class="hero-buttons">
+        <a href="shop.html" class="btn-primary">Shop Collection</a>
+        <a href="#trending" class="btn-secondary">View Drops</a>
+      </div>
+    </div>
+
+    <!-- Auto-Rotating Image Carousel -->
+    <div class="hero-image-container">
+      <div class="circular-mask">
+        <img id="hero-img" src="heroimage2.png.jpeg" alt="Sneaker Hero Image">
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURED PRODUCTS SECTION ================= -->
+  <section class="featured-products reveal" id="trending">
+    <div class="section-header">
+      <h2 class="section-title">Trending Now.</h2>
+      <a href="shop.html" class="view-all-link">View All <span class="arrow">→</span></a>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="product-grid">
+      <!-- These will now be loaded automatically by JavaScript from js/index.js -->
+      <p style="text-align: center; width: 100%; color: gray;">Curating your personalized drop...</p>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT BRAND SECTION ================= -->
+  <section class="about-brand reveal" id="our-story">
+    <div class="about-images">
+      <!-- Background landscape or lifestyle image -->
+      <img src="brand1.jpeg" alt="Lifestyle Background" class="img-backdrop">
+      <!-- Foreground product image (transparent background or solid white) -->
+      <img src="brand2.jpeg" alt="Signature Sneaker" class="img-front">
+    </div>
+
+    <div class="about-text">
+      <h2 class="about-title">Designed for the Elements. Defined by Simplicity.</h2>
+      <p class="about-description">
+        Rooted in premium craftsmanship, MartCart redefines everyday footwear through a lens of timeless design. Each
+        pair is thoughtfully constructed from premium materials and engineered for seasonal versatility — balancing
+        understated luxury with functional performance.
+      </p>
+      <a href="about.html" class="btn-primary">Read More</a>
+    </div>
+  </section>
+
+  <!-- ================= SHOP BY CATEGORY SECTION ================= -->
+  <section class="shop-category reveal" id="categories">
+    <div class="category-header">
+      <h2 class="section-title">Shop by Category.</h2>
+    </div>
+
+    <div class="category-grid">
+      <!-- Category 1 -->
+      <a href="shop.html?category=lifestyle" class="category-card">
+        <img src="lifestyle.jpeg" alt="Lifestyle Sneakers" class="category-img">
+        <div class="category-overlay">
+          <h3 class="category-name">Lifestyle</h3>
+        </div>
+      </a>
+
+      <!-- Category 2 -->
+      <a href="shop.html?category=classics" class="category-card">
+        <img src="classics.jpeg" alt="Classic Sneakers" class="category-img">
+        <div class="category-overlay">
+          <h3 class="category-name">Classics</h3>
+        </div>
+      </a>
+
+      <!-- Category 3 -->
+      <a href="shop.html?category=sports" class="category-card">
+        <img src="sport.jpeg" alt="Sports Sneakers" class="category-img">
+        <div class="category-overlay">
+          <h3 class="category-name">Sports</h3>
+        </div>
+      </a>
+
+      <!-- Category 4 -->
+      <a href="shop.html?category=running" class="category-card">
+        <img src="running.jpeg" alt="Running Sneakers" class="category-img">
+        <div class="category-overlay">
+          <h3 class="category-name">Running</h3>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= BROWSE BY BRAND SECTION ================= -->
+  <section class="brands-section reveal" id="brands">
+    <div class="section-header">
+      <h2 class="section-title">Shop by Brand.</h2>
+    </div>
+    <div class="brand-grid">
+      <a href="shop.html?brand=nike" class="brand-item">
+        <img src="nike.jpeg" alt="Nike" class="brand-img">
+        <span>NIKE</span>
+      </a>
+      <a href="shop.html?brand=adidas" class="brand-item">
+        <img src="adidas.jpeg" alt="Adidas" class="brand-img">
+        <span>ADIDAS</span>
+      </a>
+      <a href="shop.html?brand=puma" class="brand-item">
+        <img src="puma.jpeg" alt="Puma" class="brand-img">
+        <span>PUMA</span>
+      </a>
+      <a href="shop.html?brand=new balance" class="brand-item">
+        <img src="newbalance.jpeg" alt="New Balance" class="brand-img">
+        <span>NEW BALANCE</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= NEWSLETTER SECTION ================= -->
+  <section class="newsletter-section reveal">
+    <div class="newsletter-container">
+      <h2 class="newsletter-title">Unlock 10% Off Your First Order</h2>
+      <p class="newsletter-desc">Join the MartCart club and get exclusive access to drop alerts and special discounts.
+      </p>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" id="newsletterEmail" class="newsletter-input" placeholder="Enter your email address"
+          required>
+        <button type="submit" class="btn-primary">Subscribe</button>
+      </form>
+      <div id="newsletterStatus" class="newsletter-status" style="margin-top: 15px; font-weight: 500;"></div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="footer-container">
+      <!-- Column 1: Brand -->
+      <div class="footer-col brand-col">
+        <h2 class="footer-logo">MARTCART.</h2>
+        <p class="footer-desc">Curating the world's most exclusive footwear. Authenticity guaranteed.</p>
+      </div>
+
+      <!-- Column 2: Shop -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Shop</h3>
+        <ul class="footer-links">
+          <li><a href="shop.html?category=lifestyle">Lifestyle</a></li>
+          <li><a href="shop.html?category=classics">Classics</a></li>
+          <li><a href="shop.html?category=sports">Sports</a></li>
+          <li><a href="shop.html?category=running">Running</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Support -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Support</h3>
+        <ul class="footer-links">
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="track-order.html">Track Order</a></li>
+          <li><a href="support.html#shipping">Shipping FAQ</a></li>
+          <li><a href="support.html#returns">Returns & Exchanges</a></li>
+          <li><a href="support.html#sizes">Size Guide</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Connect -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Connect</h3>
+        <ul class="footer-links">
+          <li><a href="https://www.instagram.com/talentz__jnr?igsh=MXR3OW42cHowcjhjNg%3D%3D&utm_source=qr"
+              target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://x.com/talentz_artz?s=21" target="_blank" rel="noopener noreferrer">X / Twitter</a></li>
+          <li><a
+              href="https://www.tiktok.com/@talentzart?_r=1&_d=e94g57jc8a7h7f&sec_uid=MS4wLjABAAAA1PsIJBV7Ypm_qJnv1Z1lolSY52IJvMFLPcJOS3bWaF7ndRPv-HOf7uirsUU3cwUv&share_author_id=7069703931354956805&sharer_language=en&source=h5_m&u_code=e0djbi3809ei15&item_author_type=1&utm_source=copy&tt_from=copy&enable_checksum=1&utm_medium=ios&share_link_id=CF2F97DF-9CD7-4807-AC82-A62A07561AF4&user_id=7069703931354956805&sec_user_id=MS4wLjABAAAA1PsIJBV7Ypm_qJnv1Z1lolSY52IJvMFLPcJOS3bWaF7ndRPv-HOf7uirsUU3cwUv&social_share_type=4&ug_btm=b8727,b0&utm_campaign=client_share&share_app_id=1233"
+              target="_blank" rel="noopener noreferrer">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Copyright Bar -->
+    <div class="footer-bottom">
+      <p>&copy; 2026 MartCart. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/index.js"></script>
+</body>
+
+</html>
